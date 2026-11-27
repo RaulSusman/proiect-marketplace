@@ -1,4 +1,4 @@
-# Marketplace AI
+# Marketplace
 
 ## Ideea principală
 O aplicație web de tip marketplace (în stilul OLX) unde utilizatorii pot vinde și cumpăra rapid diverse produse, având ca funcționalitate centrală generarea completă a unui anunț cu inteligență artificială doar prin încărcarea câtorva poze ale produsului.
