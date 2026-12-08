@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Marketplace</h1>
+<div class="panou">
+    <h2 id="titlu-formular">Publică un anunț nou</h2>
+    <div class="form-grid">
+        <input id="titlu" type="text" placeholder="Titlu produs">
+        <input id="categorie" type="text" placeholder="Categorie">
+        <input id="pret" type="number" placeholder="Preț">
+        <input id="oras" type="text" placeholder="Oraș">
+        <input id="vanzator" type="text" placeholder="Nume vânzător">
+    </div>
+    <div class="rand-ai">
+        <input id="detalii-ai" type="text" placeholder="Cuvinte cheie despre produs">
+        <button id="btn-ai" class="btn-ai" onclick="genereazaDescriereAI()">Generează descriere cu AI</button>
+    </div>
+    <textarea id="descriere" placeholder="Descrierea anunțului"></textarea>
+    <button id="btn-publica" onclick="publicaAnunt()">Publică anunț</button>
+    <button id="btn-anuleaza" class="btn-anuleaza" style="display: none;" onclick="anuleazaEditare()">Anulează
+        editarea
+    </button>
+    <p id="mesaj-status" class="mesaj-status"></p>
+</div>
+<div class="panou filtre">
+    <input type="text" id="filtru-cautare" placeholder="Caută după titlu...">
+    <input type="text" id="filtru-categorie" placeholder="Caută după categorie...">
+    <input type="number" id="filtru-pret" placeholder="Preț maxim...">
+    <button onclick="incarcaAnunturi()">Filtrează</button>
+</div>
+<div id="lista-anunturi" class="grid">
+</div>
+
+<div id="modal-anunt" class="modal-fundal" onclick="inchideModalDinFundal(event)">
+    <div class="modal-continut">
+        <button class="modal-inchide" onclick="inchideModal()">X</button>
+        <h2 id="modal-titlu"></h2>
+        <div id="modal-pret" class="pret"></div>
+        <div id="modal-meta" class="meta"></div>
+        <p id="modal-descriere"></p>
+
+        <hr>
+
+        <h3>Chat cu vânzătorul</h3>
+        <div id="lista-mesaje" class="chat-lista"></div>
+
+        <div class="chat-form">
+            <input type="text" id="chat-expeditor" placeholder="Numele tău...">
+            <input type="text" id="chat-continut" placeholder="Trimite un mesaj vânzătorului...">
+            <button onclick="trimiteMesaj()">Trimite mesaj</button>
+            <p id="chat-status" class="mesaj-status"></p>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
